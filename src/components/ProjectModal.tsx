@@ -13,6 +13,9 @@ export interface ProjectModalData {
   live_url?: string | null;
   accent_color?: string | null;
   images: { url: string; caption: string }[];
+  repositories?: { label: string; url: string }[];
+  status_title?: string;
+  status_description?: string;
 }
 
 interface ProjectModalProps {
@@ -55,12 +58,12 @@ const ProjectModal = ({ project, open, onOpenChange }: ProjectModalProps) => {
           </span>
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-foreground">
-              {isLive ? "Live & produktiv im Einsatz" : "In Entwicklung / Demo auf Anfrage"}
+              {project.status_title || (isLive ? "Live & produktiv im Einsatz" : "In Entwicklung / Demo auf Anfrage")}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              {isLive
+              {project.status_description || (isLive
                 ? "Aktive Instanz, laufende Wartung und Weiterentwicklung."
-                : "Prototyp verfügbar – Zugang gerne nach kurzer Abstimmung."}
+                 : "Prototyp verfügbar – Zugang gerne nach kurzer Abstimmung.")}
             </p>
           </div>
         </div>
@@ -114,6 +117,11 @@ const ProjectModal = ({ project, open, onOpenChange }: ProjectModalProps) => {
         )}
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
+          {project.repositories?.map(repo => (
+            <Button key={repo.url} asChild variant="outline" size="sm">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />{repo.label}</a>
+            </Button>
+          ))}
           {project.live_url && (
             <Button asChild size="sm">
               <a href={project.live_url} target="_blank" rel="noopener noreferrer">

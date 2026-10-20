@@ -6,7 +6,7 @@ const milestones = [
     period: "Seit 07/2026",
     role: "CEO & Gründer",
     company: "Zimmermann Digital Solutions",
-    detail: "Gründung und Leitung einer eigenen Software-Entwicklungsfirma mit Fokus auf B2B-SaaS, Mobile Apps und KI-gestützte Enterprise-Lösungen. Verantwortlich für Strategie, Kundenakquise, Tech-Stack, Team und Delivery – vom Sales-Pitch bis zur Production-Deployment.",
+    detail: "Gründung und Leitung einer eigenen Software-Entwicklungsfirma mit Fokus auf B2B-SaaS, Mobile Apps und KI-gestützte Enterprise-Lösungen. Verantwortlich für Strategie, Kundenakquise, Tech-Stack, Team und Delivery – vom Sales-Pitch bis zur Production-Deployment. Mit dem Open-Source-Forschungsprojekt Erebos Network & Browser vertiefe ich Netzwerkarchitektur, Python, hybride Kryptographie und Browser-Integration.",
     accent: "commercial" as const,
   },
   {

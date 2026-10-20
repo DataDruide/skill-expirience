@@ -25,7 +25,7 @@
 
 ## 🚀 Über das Projekt
 
-Ein modernes, performantes Developer-Portfolio – gebaut mit **React**, **TypeScript** und **Tailwind CSS**. Das Portfolio präsentiert 10+ production-ready B2B & SaaS Projekte mit interaktiven Showcases, Live-Statistiken und einem integrierten Kontaktformular mit Projekt-Auswahl.
+Ein modernes, performantes Developer-Portfolio – gebaut mit **React**, **TypeScript** und **Tailwind CSS**. Das Portfolio präsentiert B2B- und SaaS-Lösungen sowie Open-Source-Forschungsprojekte mit interaktiven Showcases und einem integrierten Kontaktformular mit Projekt-Auswahl.
 
 ### Highlights
 
@@ -132,6 +132,13 @@ src/
 | 8 | **Pflegefond Deutschland** | Hilfsplattform für pflegende Angehörige | 🟢 Social Impact |
 | 9 | **SafeFloor®** | IoT Sturzfrühwarnsystem – Hardware & Software | 🟢 Social Impact |
 | 10 | **Punzenverzeichnis** | B2B-SaaS für Goldschmiede & Silberschmiede | 🟡 Commercial |
+| 11 | **Erebos Network & Browser** | Privacy-Netzwerk mit Python, Onion-Routing und hybridem Post-Quanten-Handshake; Firefox-basierter Browser mit I2P-Konfiguration | 🟢 Open-Source-Forschung |
+
+### Erebos Network & Browser
+
+- [Network-Repository](https://github.com/DataDruide/erebos-network) · [Browser-Repository](https://github.com/DataDruide/erebos-browser)
+- Forschungsprototyp / Beta, **nicht produktionsreif**. Keine garantierte Anonymitätslösung.
+- Browser-Bilder sind Aufnahmen der aus dem Originalcode gerenderten Oberfläche ohne gestarteten I2P-Router oder Network-Daemon, keine Screenshots eines verbundenen Firefox-Builds.
 
 ---
 

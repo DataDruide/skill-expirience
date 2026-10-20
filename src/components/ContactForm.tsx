@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, CheckCircle, Loader2 } from "lucide-react";
 import { z } from "zod";
+import { erebosProject, erebosInquiry } from "@/lib/erebos-project";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name ist erforderlich").max(100),
@@ -37,7 +38,11 @@ const ContactForm = () => {
         .select("id, title")
         .eq("is_visible", true)
         .order("sort_order", { ascending: true });
-      if (data) setProjects(data);
+      const options = data || [];
+      if (!options.some(p => p.title === erebosProject.title)) {
+        options.push({ id: "erebos", title: "Erebos Network & Browser" });
+      }
+      setProjects(options);
     };
     fetchProjects();
   }, []);
@@ -48,7 +53,7 @@ const ContactForm = () => {
 
     const parsed = contactSchema.safeParse({
       ...form,
-      project_id: form.project_id || null,
+      ...erebosInquiry(form.project_id, form.message),
     });
 
     if (!parsed.success) {
