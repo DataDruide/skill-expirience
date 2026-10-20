@@ -11,6 +11,7 @@ import TiltCard from "@/components/ui/tilt-card";
 import ProjectModal, { type ProjectModalData } from "@/components/ProjectModal";
 import { ProjectCardSkeleton, LoadingAnnounce } from "@/components/ui/section-skeleton";
 import RevealText from "@/components/ui/reveal-text";
+import { erebosProject, erebosGallery, erebosRepositories, isErebosProject, withErebosProject } from "@/lib/erebos-project";
 
 import spaetimobilImg from "@/assets/spaetimobil-screenshot.png";
 import pflegefondImg from "@/assets/pflegefond-screenshot.png";
@@ -46,6 +47,7 @@ const helveticaGallery = [
 type Project = Tables<"projects">;
 
 const fallbackProjects: Partial<Project>[] = [
+  erebosProject,
   {
     id: "fairride",
     title: "FairRide",
@@ -224,7 +226,8 @@ const ProjectCard = ({
     : "inline-block bg-accent-impact text-primary-foreground px-2 py-0.5 text-xs font-bold font-mono uppercase";
 
   const features = Array.isArray(project.features) ? project.features : [];
-  const imgSrc = project.image_url || fallbackImages[project.id || ""];
+  const isErebos = isErebosProject(project);
+  const imgSrc = project.image_url || (isErebos ? erebosGallery[0].url : fallbackImages[project.id || ""]);
   const isEven = index % 2 === 0;
 
   const scrollToContact = () => {
@@ -249,7 +252,7 @@ const ProjectCard = ({
           <div className={`lg:col-span-3 space-y-5 ${isEven ? "" : "lg:order-2"}`}>
             <div>
               <span className={`text-[10px] font-mono uppercase tracking-[0.3em] ${accentText}`}>
-                {isYellow ? "Commercial" : "Social Impact"} / B2B
+                {isErebos ? "Social Impact / Open Source · Forschungsprototyp" : `${isYellow ? "Commercial" : "Social Impact"} / B2B`}
               </span>
               <h3 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight mt-1">
                 <RevealText>{project.title || ""}</RevealText>
@@ -301,6 +304,11 @@ const ProjectCard = ({
               >
                 Details ansehen
               </Button>
+              {isErebos && erebosRepositories.map(repo => (
+                <Button key={repo.url} asChild variant="link" size="sm" className="px-0 text-accent-impact">
+                  <a href={repo.url} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />{repo.label}</a>
+                </Button>
+              ))}
               {project.live_url && (
                 <a
                   href={project.live_url}
@@ -322,7 +330,7 @@ const ProjectCard = ({
                 <div className="relative border border-subtle overflow-hidden bg-background/70 group-hover:border-primary/20 transition-all duration-500 group-hover:shadow-2xl">
                   <img
                     src={imgSrc}
-                    alt={`Screenshot von ${project.title}`}
+                    alt={isErebos ? erebosGallery[0].caption : `Screenshot von ${project.title}`}
                     className="w-full aspect-[16/10] object-contain bg-secondary/30 transition-all duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
                     decoding="async"
@@ -331,6 +339,12 @@ const ProjectCard = ({
                   <div className={`pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${isYellow ? "bg-gradient-to-tr from-accent-commercial/10 via-transparent to-transparent" : "bg-gradient-to-tr from-accent-impact/10 via-transparent to-transparent"}`} />
                 </div>
               </TiltCard>
+            )}
+            {isErebos && (
+              <figure className="border border-subtle bg-background/70 overflow-hidden">
+                <img src={erebosGallery[1].url} alt={erebosGallery[1].caption} className="w-full h-auto" loading="lazy" decoding="async" />
+                <figcaption className="px-3 py-2 text-xs text-muted-foreground border-t border-subtle">Originaloberfläche · lokale Dienste nicht gestartet</figcaption>
+              </figure>
             )}
             {project.id === "spaetimobil" && <PhoneCarousel />}
             {project.id === "accessiwidget" && <AccessiPdfShowcase />}
@@ -372,6 +386,7 @@ const ProjectCard = ({
 };
 
 const galleryFor = (project: Partial<Project>): { url: string; caption: string }[] => {
+  if (isErebosProject(project)) return erebosGallery;
   if (project.id === "helvetica-intelligence") return helveticaGallery;
   const main = project.image_url || fallbackImages[project.id || ""];
   return main ? [{ url: main, caption: `Screenshot von ${project.title}` }] : [];
@@ -394,6 +409,11 @@ const ProjectsSection = () => {
       live_url: project.live_url ?? null,
       accent_color: project.accent_color ?? null,
       images: galleryFor(project),
+      ...(isErebosProject(project) ? {
+        repositories: erebosRepositories,
+        status_title: "Forschungsprototyp / Beta – Open Source",
+        status_description: "Nicht produktionsreif. Der Browser benötigt einen lokalen I2P-Router und den Erebos-Network-Daemon. Die Bilder zeigen die Originaloberfläche ohne laufende Dienste, keine aktive Netzwerkverbindung.",
+      } : {}),
     });
     setModalOpen(true);
   };
@@ -406,7 +426,7 @@ const ProjectsSection = () => {
         .eq("is_visible", true)
         .order("sort_order", { ascending: true });
       if (data && data.length > 0) {
-        setProjects(data);
+        setProjects(withErebosProject(data));
       }
       setLoading(false);
     };
@@ -426,12 +446,12 @@ const ProjectsSection = () => {
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.3em] text-muted-foreground mb-4">03 / Projekte</p>
             <h2 id="projekte-heading" className="font-display font-black text-4xl md:text-5xl uppercase tracking-tight">
-              <RevealText>Fertige B2B & SaaS Lösungen</RevealText>
+              <RevealText>B2B, SaaS & Open Source</RevealText>
             </h2>
           </div>
           <p className="text-sm text-muted-foreground max-w-sm">
-            {projects.length} Projekte – von Mobility über Gaming bis SaaS. 
-            Jedes Projekt ist eine production-ready Lösung.
+            {projects.length} Projekte – von Mobility und SaaS bis Privacy-Technologie.
+            Produktive Lösungen und offene Forschungsprojekte.
           </p>
         </motion.div>
 

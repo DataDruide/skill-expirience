@@ -6,12 +6,12 @@ import { ListSkeleton, LoadingAnnounce } from "@/components/ui/section-skeleton"
 
 const tickerTop = [
   "React", "TypeScript", "Flutter", "SwiftUI", "Next.js", "Tailwind CSS",
-  "Framer Motion", "Vite", "React Native",
+  "Framer Motion", "Vite", "React Native", "Firefox / Gecko", "JavaScript",
 ];
 
 const tickerBottom = [
   "Node.js", "NestJS", "PostgreSQL", "Supabase", "MongoDB", "GraphQL",
-  "REST APIs", "CI/CD", "Bluetooth LE", "Docker",
+  "REST APIs", "CI/CD", "Bluetooth LE", "Docker", "Python", "asyncio", "I2P", "pytest",
 ];
 
 
@@ -26,6 +26,7 @@ const skillCategories = [
       { name: "TypeScript", detail: "Durchgängig eingesetzt" },
       { name: "Tailwind CSS", detail: "UI-Systeme & Design Tokens" },
       { name: "Next.js", detail: "SSR & Static Sites" },
+      { name: "Firefox / Gecko", detail: "Erebos Browser-Integration" },
     ],
   },
   {
@@ -38,6 +39,8 @@ const skillCategories = [
       { name: "MariaDB / MongoDB", detail: "Flexibles Daten-Modeling" },
       { name: "Supabase", detail: "Auth, Storage, Realtime" },
       { name: "REST & GraphQL", detail: "API-Design & Dokumentation" },
+      { name: "Python / asyncio", detail: "Erebos Netzwerk-Daemon" },
+      { name: "Onion-Routing & DHT", detail: "Privacy-Forschungsprototyp" },
     ],
   },
   {
@@ -50,6 +53,8 @@ const skillCategories = [
       { name: "Bluetooth (BLE)", detail: "Hardware-Integration" },
       { name: "DSGVO-Compliance", detail: "Datenschutz-konform" },
       { name: "Didaktik", detail: "Dozent & Wissensvermittlung" },
+      { name: "pytest", detail: "Netzwerk- & Protokolltests" },
+      { name: "Hybrid-Kryptographie", detail: "X25519 / ML-KEM im Prototyp" },
     ],
   },
 ];

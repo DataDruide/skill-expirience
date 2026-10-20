@@ -131,6 +131,8 @@ const HeroSection = () => {
                 Fullstack Developer mit Erfahrung in React, Flutter, Swift & Node.js.
                 Ich entwickle plattformübergreifende Apps und Web-Lösungen – von
                 BLE-Integration und CarPlay bis hin zu kompletten SaaS-Plattformen.
+                Mit Erebos Network & Browser erweitere ich meine Arbeit um Python,
+                Privacy-Netzwerke und die Integration eines Firefox-basierten Browsers.
                 Ehemaliger Flutter-Dozent mit Leidenschaft für sauberen Code und echten Impact.
               </p>
             </div>

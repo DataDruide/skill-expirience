@@ -2,6 +2,11 @@
 
 > Portfolio von Marcel Zimmermann, Fullstack Developer mit Fokus auf B2B/SaaS-Lösungen und Social Impact Projekte. Stack: React, Flutter, Swift, Node.js, TypeScript, PostgreSQL.
 
+## Open-Source-Forschung
+
+- [Erebos Network](https://github.com/DataDruide/erebos-network): Python-Forschungsprototyp für Privacy-Netzwerke mit Onion-Routing, Mixnet-Bausteinen und hybrider Post-Quanten-Kryptographie. Beta, nicht produktionsreif.
+- [Erebos Browser](https://github.com/DataDruide/erebos-browser): Firefox-basierter Browser mit I2P-Konfiguration und about:erebos-Oberfläche für Netzwerkstatus, Sektoren und Domain-Auflösung. Benötigt lokale Netzwerkdienste.
+
 ## Pages
 
 - [Startseite](/): Übersicht, Projekte (Commercial & Social Impact), Skills, Live-Dashboard und Kontakt.
