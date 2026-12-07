@@ -50,7 +50,7 @@ const FeaturedWork = () => (
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
         {featured.map((p, i) => {
           const accentText = p.accent === "commercial" ? "text-accent-commercial" : "text-accent-impact";
           const accentBorder = p.accent === "commercial" ? "border-accent-commercial" : "border-accent-impact";
@@ -64,12 +64,12 @@ const FeaturedWork = () => (
               className={`group flex flex-col border border-subtle border-t-4 ${accentBorder} bg-secondary/20 overflow-hidden hover:shadow-lg transition-shadow duration-500`}
               aria-label={`Referenzprojekt: ${p.title}`}
             >
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="block aspect-[16/10] overflow-hidden bg-secondary/30" aria-label={`${p.title} live ansehen (öffnet in neuem Tab)`}>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="block aspect-[16/10] overflow-hidden bg-secondary/40 p-3 sm:p-4" aria-label={`${p.title} live ansehen (öffnet in neuem Tab)`}>
                 <img
                   src={p.image}
                   alt={`Screenshot ${p.title}`}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </a>
               <div className="flex flex-col flex-1 p-6 md:p-8 space-y-4">
@@ -79,7 +79,7 @@ const FeaturedWork = () => (
                   </span>
                   <span className="text-muted-foreground">· {p.client}</span>
                 </div>
-                <h3 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight">{p.title}</h3>
+                <h3 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight break-words hyphens-auto" lang="de">{p.title}</h3>
                 <p className={`text-sm font-mono ${accentText}`}>Meine Rolle: {p.role}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.summary}</p>
                 <div className="flex flex-wrap gap-2">
