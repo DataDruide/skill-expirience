@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import FeaturedWork from "@/components/FeaturedWork";
 import AboutSection from "@/components/AboutSection";
 import LiveDashboard from "@/components/LiveDashboard";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -13,6 +14,7 @@ import BackToTop from "@/components/ui/back-to-top";
 import SpotlightCursor from "@/components/ui/spotlight-cursor";
 
 const sections = [
+  { id: "referenzen", label: "Referenzen" },
   { id: "ueber", label: "Über" },
   { id: "projekte", label: "Projekte" },
   { id: "skills", label: "Skills" },
@@ -22,7 +24,7 @@ const sections = [
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground relative grain">
+    <div className="min-h-screen bg-background text-foreground relative grain overflow-x-clip">
       <Helmet>
         <title>Marcel Zimmermann – Fullstack Developer Portfolio</title>
         <meta name="description" content="Fullstack Developer Portfolio von Marcel Zimmermann: React, Flutter, Swift & Node.js – B2B, SaaS und Social Impact Projekte." />
@@ -39,6 +41,7 @@ const Index = () => {
       <SectionProgress sections={sections} />
       <main id="hauptinhalt">
         <HeroSection />
+        <FeaturedWork />
         <AboutSection />
         <LiveDashboard />
         <ProjectsSection />

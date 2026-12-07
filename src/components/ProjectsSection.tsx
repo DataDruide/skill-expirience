@@ -21,6 +21,7 @@ import openforgeImg from "@/assets/openforge-screenshot.png";
 import zeitwohnenImg from "@/assets/zeitwohnen-screenshot.png";
 import mittelerdeImg from "@/assets/mittelerde-screenshot.png";
 import egitarreImg from "@/assets/egitarre-screenshot.png";
+import useraidImg from "@/assets/useraid-screenshot.png";
 import punzenverzeichnisImg from "@/assets/punzenverzeichnis-screenshot.png";
 import safefloorImg from "@/assets/safefloor-screenshot.png";
 import appauditImg from "@/assets/appaudit-checklist.png";
@@ -164,7 +165,20 @@ const fallbackProjects: Partial<Project>[] = [
     description: "Ein B2B-SaaS-Tool für die Verwaltung von Punzen (Edelmetall-Stempel) – mit Benutzerverwaltung, Admin-Dashboard, Recherche-Funktion und Datenexport. Multi-Rollen-System.",
     features: ["Admin-Dashboard mit Statistiken", "Benutzerverwaltung mit Rollen (Admin, User)", "Punzen-Erfassung mit Bild-Upload", "Recherche & Datenexport-Funktionen"],
     tech_stack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "PostgreSQL"],
+    live_url: "https://www.zentralespunzenverzeichnis.de/login",
     accent_color: "yellow",
+  },
+  {
+    id: "useraid",
+    title: "User-Aid",
+    subtitle: "Unternehmenswebsite für digitale Barrierefreiheit",
+    description: "Komplette Frontend-Entwicklung der Website von User-Aid – Anbieter für BFSG-, BITV- und WCAG-konforme Websites. Audit-Einstieg, Produktseiten und Beratungs-Funnel, termingerecht und budgetkonform geliefert.",
+    features: ["Kostenloses Barrierefreiheits-Audit als Einstieg", "WCAG 2.2 AA & BFSG-konforme Umsetzung", "Conversion-orientierter Beratungs-Funnel", "DSGVO-konform, DE-Hosting"],
+    tech_stack: ["React", "TypeScript", "Tailwind CSS", "A11y"],
+    live_url: "https://www.user-aid.com",
+    accent_color: "green",
+    testimonial_quote: "Herr Zimmermann arbeitet außerordentlich strukturiert, schnell und gezielt. Wir können ihn uneingeschränkt empfehlen.",
+    testimonial_author: "Robin Yildirim, Geschäftsführer User-Aid UG",
   },
   {
     id: "zentralverband",
@@ -202,6 +216,7 @@ const fallbackImages: Record<string, string> = {
   mittelerde: mittelerdeImg,
   egitarre: egitarreImg,
   punzenverzeichnis: punzenverzeichnisImg,
+  useraid: useraidImg,
   safefloor: safefloorImg,
   appaudit: appauditImg,
   appanalyzer: appanalyzerImg,
