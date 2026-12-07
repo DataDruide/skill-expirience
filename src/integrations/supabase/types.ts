@@ -25,6 +25,7 @@ export type Database = {
           name: string
           project_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -76,6 +77,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           challenge?: string | null
