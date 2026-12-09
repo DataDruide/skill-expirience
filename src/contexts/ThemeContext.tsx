@@ -18,15 +18,33 @@ const systemPrefersDark = () =>
 
 const readStored = (): ThemeMode => {
   if (typeof window === "undefined") return "system";
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+  } catch {
+    return "system";
+  }
 };
 
-const applyTheme = (resolved: Resolved) => {
+const saveMode = (mode: ThemeMode) => {
+  try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* The toggle still works when storage is blocked. */ }
+};
+
+const applyTheme = (resolved: Resolved, animate = false) => {
   const root = document.documentElement;
-  root.classList.toggle("dark", resolved === "dark");
-  root.classList.toggle("light", resolved === "light");
-  root.style.colorScheme = resolved;
+  const update = () => {
+    root.classList.toggle("dark", resolved === "dark");
+    root.classList.toggle("light", resolved === "light");
+    root.style.colorScheme = resolved;
+  };
+  const transitionDocument = document as Document & {
+    startViewTransition?: (update: () => void) => { finished: Promise<void> };
+  };
+  if (animate && transitionDocument.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    transitionDocument.startViewTransition(update).finished.catch(() => {});
+  } else {
+    update();
+  }
 };
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -44,11 +62,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const resolved: Resolved = mode === "system" ? (systemDark ? "dark" : "light") : mode;
 
   useEffect(() => {
-    applyTheme(resolved);
+    applyTheme(resolved, document.documentElement.style.colorScheme !== "");
   }, [resolved]);
 
   const setMode = useCallback((next: ThemeMode) => {
-    localStorage.setItem(STORAGE_KEY, next);
+    saveMode(next);
     setModeState(next);
   }, []);
 
@@ -56,7 +74,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     setModeState((prev) => {
       const order: ThemeMode[] = ["light", "dark", "system"];
       const next = order[(order.indexOf(prev) + 1) % order.length];
-      localStorage.setItem(STORAGE_KEY, next);
+      saveMode(next);
       return next;
     });
   }, []);

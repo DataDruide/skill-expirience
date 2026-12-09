@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { useDeferredValue, useEffect, useState } from "react";
+import { ExternalLink, ArrowRight, Search, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { filterProjects, type ProjectCategory } from "@/lib/project-discovery";
+import ScreenshotViewer from "@/components/ScreenshotViewer";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
@@ -264,12 +267,12 @@ const ProjectCard = ({
       <div className="relative p-6 md:p-10 bg-secondary/20 hover:bg-secondary/35 transition-all duration-500">
         <div className={`grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 ${isEven ? "" : "lg:direction-rtl"}`}>
           {/* Text content - 3 cols */}
-          <div className={`lg:col-span-3 space-y-5 ${isEven ? "" : "lg:order-2"}`}>
+          <div className={`min-w-0 lg:col-span-3 space-y-5 ${isEven ? "" : "lg:order-2"}`}>
             <div>
               <span className={`text-[10px] font-mono uppercase tracking-[0.3em] ${accentText}`}>
                 {isErebos ? "Social Impact / Open Source · Forschungsprototyp" : `${isYellow ? "Commercial" : "Social Impact"} / B2B`}
               </span>
-              <h3 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight mt-1">
+              <h3 lang="de" className="font-display font-black text-2xl md:text-3xl uppercase mt-1 [overflow-wrap:anywhere] hyphens-auto">
                 <RevealText>{project.title || ""}</RevealText>
               </h3>
               <p className={`${accentText} text-sm font-mono mt-1`}>{project.subtitle}</p>
@@ -339,7 +342,7 @@ const ProjectCard = ({
           </div>
 
           {/* Image - 2 cols */}
-          <div className={`lg:col-span-2 ${isEven ? "" : "lg:order-1"} space-y-4`}>
+          <div className={`min-w-0 lg:col-span-2 ${isEven ? "" : "lg:order-1"} space-y-4`}>
             {imgSrc && (
               <TiltCard className="relative">
                 <div className="relative border border-subtle overflow-hidden bg-background/70 group-hover:border-primary/20 transition-all duration-500 group-hover:shadow-2xl">
@@ -352,6 +355,7 @@ const ProjectCard = ({
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                   />
                   <div className={`pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${isYellow ? "bg-gradient-to-tr from-accent-commercial/10 via-transparent to-transparent" : "bg-gradient-to-tr from-accent-impact/10 via-transparent to-transparent"}`} />
+                  <ScreenshotViewer src={imgSrc} caption={`Screenshot von ${project.title}`} />
                 </div>
               </TiltCard>
             )}
@@ -412,6 +416,10 @@ const ProjectsSection = () => {
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState<ProjectModalData | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<ProjectCategory>("all");
+  const deferredQuery = useDeferredValue(query);
+  const visibleProjects = filterProjects(projects, deferredQuery, category);
 
   const openDetails = (project: Partial<Project>) => {
     setActive({
@@ -460,7 +468,7 @@ const ProjectsSection = () => {
         >
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.3em] text-muted-foreground mb-4">03 / Projekte</p>
-            <h2 id="projekte-heading" className="font-display font-black text-4xl md:text-5xl uppercase tracking-tight">
+            <h2 id="projekte-heading" className="font-display font-black text-3xl md:text-5xl uppercase [overflow-wrap:anywhere]">
               <RevealText>B2B, SaaS & Open Source</RevealText>
             </h2>
           </div>
@@ -470,6 +478,22 @@ const ProjectsSection = () => {
           </p>
         </motion.div>
 
+        <div className="space-y-4 border-y border-border py-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Projektkategorie">
+              {([
+                ["all", "Alle Projekte"], ["commercial", "Commercial"], ["impact", "Social Impact & Open Source"],
+              ] as const).map(([value, label]) => <Button key={value} variant={category === value ? "default" : "outline"} className="min-h-11 whitespace-normal text-left" aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</Button>)}
+            </div>
+            <div className="relative w-full lg:max-w-sm">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
+              <Input type="search" value={query} onChange={event => setQuery(event.target.value)} aria-label="Projekte oder Technologien suchen" placeholder="Projekt oder Technologie suchen …" className="h-11 pl-10 pr-12" />
+              {query && <Button variant="ghost" size="icon" className="absolute right-0 top-0 h-11 w-11" aria-label="Projektsuche löschen" onClick={() => setQuery("")}><X aria-hidden="true" /></Button>}
+            </div>
+          </div>
+          <p className="text-xs font-mono text-muted-foreground" role="status" aria-live="polite">{visibleProjects.length} von {projects.length} Projekten</p>
+        </div>
+
         {loading ? (
           <div className="space-y-12 md:space-y-16">
             <LoadingAnnounce label="Projekte werden geladen" />
@@ -478,10 +502,14 @@ const ProjectsSection = () => {
             ))}
           </div>
         ) : (
-          projects.map((p, i) => (
+          visibleProjects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} onOpenDetails={openDetails} />
           ))
         )}
+        {!loading && visibleProjects.length === 0 && <div className="py-10 border-b border-border space-y-4">
+          <p className="text-muted-foreground">Keine Projekte für diese Auswahl gefunden.</p>
+          <Button variant="outline" className="min-h-11" onClick={() => { setQuery(""); setCategory("all"); }}>Alle Projekte anzeigen</Button>
+        </div>}
       </div>
       <ProjectModal project={active} open={modalOpen} onOpenChange={setModalOpen} />
     </section>

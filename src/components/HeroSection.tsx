@@ -51,13 +51,13 @@ const HeroSection = () => {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen flex flex-col justify-center pt-14 pb-10 md:pt-16 md:pb-12 relative overflow-hidden"
+      className="flex flex-col justify-center pt-20 pb-10 md:pt-24 md:pb-12 relative overflow-hidden"
       aria-label="Hero"
     >
 
@@ -90,7 +90,7 @@ const HeroSection = () => {
 
 
       <div className="container-strict w-full relative z-10">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center">
+        <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-0 items-center">
           {/* Vertical divider */}
           <div
             className="hidden lg:block absolute top-0 bottom-0 left-[58.333%] w-px bg-subtle/60"
@@ -102,7 +102,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="order-2 lg:order-1 lg:col-span-7 lg:pr-12"
+            className="min-w-0 order-2 md:order-1 md:col-span-7 lg:pr-12"
           >
             <motion.p
               initial={{ opacity: 0, x: -20 }}
@@ -113,8 +113,7 @@ const HeroSection = () => {
               Marcel Zimmermann / Portfolio 2024—2026
             </motion.p>
 
-            <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] mb-10"
-                style={{ fontSize: "clamp(3.25rem, 9vw, 8rem)" }}>
+             <h1 className="font-display font-black uppercase leading-[1] mb-6 text-[2.25rem] sm:text-6xl md:text-[2.75rem] lg:text-6xl xl:text-7xl">
               <RevealText as="span" className="block" delay={0.05}>
                 FULLSTACK
               </RevealText>
@@ -164,9 +163,9 @@ const HeroSection = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-center"
+            className="min-w-0 order-1 md:order-2 md:col-span-5 flex justify-center"
           >
-            <motion.div style={{ y: portraitY, scale: portraitScale }} className="w-full max-w-sm">
+            <motion.div style={{ y: portraitY, scale: portraitScale }} className="w-full max-w-[15rem] sm:max-w-xs lg:max-w-sm">
               <div className="relative group w-full">
                 {/* Ambient glow */}
                 <div
@@ -273,7 +272,7 @@ const HeroSection = () => {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden md:flex items-center gap-5 mr-20">
             <span
               className="text-[10px] font-mono font-bold uppercase tracking-[0.4em] text-muted-foreground/40"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -281,7 +280,7 @@ const HeroSection = () => {
               Scroll
             </span>
             <button
-              onClick={() => scrollTo("about")}
+              onClick={() => scrollTo("ueber")}
               aria-label="Nach unten scrollen"
               className="w-11 h-11 rounded-full border border-subtle flex items-center justify-center group/scroll hover:border-accent-commercial transition-colors"
             >

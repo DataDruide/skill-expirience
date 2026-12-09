@@ -3,6 +3,7 @@ import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import useraidImg from "@/assets/useraid-screenshot.png";
 import punzenImg from "@/assets/punzenverzeichnis-screenshot.png";
+import ScreenshotViewer from "@/components/ScreenshotViewer";
 
 const featured = [
   {
@@ -61,25 +62,29 @@ const FeaturedWork = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`group flex flex-col border border-subtle border-t-4 ${accentBorder} bg-secondary/20 overflow-hidden hover:shadow-lg transition-shadow duration-500`}
+              className={`group min-w-0 flex flex-col border border-subtle border-t-4 ${accentBorder} bg-secondary/20 overflow-hidden hover:shadow-lg transition-shadow duration-500`}
               aria-label={`Referenzprojekt: ${p.title}`}
             >
+              <div className="relative">
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="block aspect-[16/10] overflow-hidden bg-secondary/40 p-3 sm:p-4" aria-label={`${p.title} live ansehen (öffnet in neuem Tab)`}>
                 <img
                   src={p.image}
                   alt={`Screenshot ${p.title}`}
                   loading="lazy"
-                  className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                  decoding="async"
+                  className="w-full h-full object-contain"
                 />
               </a>
-              <div className="flex flex-col flex-1 p-6 md:p-8 space-y-4">
+              <ScreenshotViewer src={p.image} caption={`Screenshot ${p.title}`} />
+              </div>
+              <div className="min-w-0 flex flex-col flex-1 p-5 sm:p-6 md:p-8 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em]">
                   <span className={`inline-flex items-center gap-1 ${accentText}`}>
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Live
                   </span>
                   <span className="text-muted-foreground">· {p.client}</span>
                 </div>
-                <h3 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight break-words hyphens-auto" lang="de">{p.title}</h3>
+                <h3 className="font-display font-black text-2xl md:text-3xl uppercase [overflow-wrap:anywhere] hyphens-auto" lang="de">{p.title}</h3>
                 <p className={`text-sm font-mono ${accentText}`}>Meine Rolle: {p.role}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.summary}</p>
                 <div className="flex flex-wrap gap-2">
@@ -93,7 +98,7 @@ const FeaturedWork = () => (
                   </blockquote>
                 )}
                 <div className="pt-2 mt-auto">
-                  <Button asChild variant="hero" size="sm">
+                  <Button asChild variant="hero" size="sm" className="h-auto min-h-11 max-w-full py-3 whitespace-normal [overflow-wrap:anywhere]">
                     <a href={p.url} target="_blank" rel="noopener noreferrer">
                       {p.label} <ArrowUpRight className="ml-1 h-4 w-4" aria-hidden="true" />
                     </a>

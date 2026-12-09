@@ -2,11 +2,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon, Monitor } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { Button } from "@/components/ui/button";
+import PortfolioSearch from "@/components/PortfolioSearch";
 
 const navLinks = [
+  { label: "Referenzen", href: "#referenzen", id: "referenzen" },
   { label: "Über mich", href: "#ueber", id: "ueber" },
   { label: "Projekte", href: "#projekte", id: "projekte" },
   { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Firma", href: "#firma", id: "firma" },
   { label: "Kontakt", href: "#kontakt", id: "kontakt" },
 ];
 
@@ -27,6 +31,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -50,7 +55,7 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) setMobileOpen(false); };
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -63,7 +68,7 @@ const Navbar = () => {
   const scrollTo = (href: string) => {
     setMobileOpen(false);
     const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
@@ -85,13 +90,13 @@ const Navbar = () => {
           MZ<span className="text-primary">.</span>
         </button>
 
-        <div className="hidden md:flex items-center gap-0.5">
+        <div className="hidden lg:flex items-center gap-0.5">
           {navLinks.map((link) => (
-            <button
+            <Button variant="ghost"
               key={link.href}
               onClick={() => scrollTo(link.href)}
               aria-current={activeSection === link.id ? "true" : undefined}
-              className={`relative px-4 py-2 text-xs font-mono uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm ${
+              className={`relative min-h-11 px-3 py-2 text-xs font-mono uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm ${
                 activeSection === link.id
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -105,9 +110,10 @@ const Navbar = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
-            </button>
+            </Button>
           ))}
-          <button
+          <PortfolioSearch />
+          <Button variant="ghost" size="icon"
             onClick={cycleMode}
             className="ml-3 p-2 text-muted-foreground hover:text-foreground transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm hover:bg-foreground/5"
             aria-label={themeLabel}
@@ -122,18 +128,19 @@ const Navbar = () => {
             >
               <ThemeIcon className="h-4 w-4" aria-hidden="true" />
             </motion.div>
-          </button>
+          </Button>
         </div>
 
-        <div className="flex md:hidden items-center gap-1">
-          <button
+        <div className="flex lg:hidden items-center gap-1">
+          <PortfolioSearch />
+          <Button variant="ghost" size="icon"
             onClick={cycleMode}
             className="min-h-11 min-w-11 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label={themeLabel}
           >
             <ThemeIcon className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" size="icon"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="min-h-11 min-w-11 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
@@ -141,7 +148,7 @@ const Navbar = () => {
             aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -153,7 +160,7 @@ const Navbar = () => {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             id="mobile-menu"
-            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden"
+            className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden"
           >
             <div className="container-strict py-4 space-y-1">
               {navLinks.map((link, i) => (
