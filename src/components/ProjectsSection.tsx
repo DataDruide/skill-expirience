@@ -29,7 +29,6 @@ import punzenverzeichnisImg from "@/assets/punzenverzeichnis-screenshot.png";
 import safefloorImg from "@/assets/safefloor-screenshot.png";
 import appauditImg from "@/assets/appaudit-checklist.png";
 import appanalyzerImg from "@/assets/appanalyzer-home.png";
-import zentralverbandAsset from "@/assets/zentralverband-screenshot.png.asset.json";
 import helveticaIntelligenceAsset from "@/assets/helvetica-intelligence-screenshot.png.asset.json";
 import helveticaCopilotAsset from "@/assets/helvetica-intelligence-copilot.png.asset.json";
 import helveticaLagezentrumAsset from "@/assets/helvetica-intelligence-lagezentrum.png.asset.json";
@@ -40,7 +39,6 @@ const LOVABLE_ASSET_ORIGIN = "https://code-craft-impact.lovable.app";
 const resolveLovableAssetUrl = (url: string) =>
   url.startsWith("/__l5e/assets-v1/") ? `${LOVABLE_ASSET_ORIGIN}${url}` : url;
 
-const zentralverbandImg = resolveLovableAssetUrl(zentralverbandAsset.url);
 const helveticaIntelligenceImg = resolveLovableAssetUrl(helveticaIntelligenceAsset.url);
 const helveticaGallery = [
   { url: resolveLovableAssetUrl(helveticaCockpitAsset.url), caption: "Operator-Cockpit mit Live-Kennzahlen" },
@@ -184,16 +182,6 @@ const fallbackProjects: Partial<Project>[] = [
     testimonial_author: "Robin Yildirim, Geschäftsführer User-Aid UG",
   },
   {
-    id: "zentralverband",
-    title: "Zentralverband Gold- & Silberschmiede",
-    subtitle: "Verbandsplattform mit Punzenregister & Mitgliederbereich",
-    description: "Eine moderne Web-Plattform für den traditionsreichen Zentralverband der Goldschmiede & Silberschmiede e.V. (seit 1900): Verbandsinfos, Fortbildung, Wettbewerbe, Mitgliederverzeichnis und ein digitales Punzenregister – verbunden mit einem Login-Bereich für Mitgliedsbetriebe.",
-    features: ["Mitgliederverzeichnis & Login-Bereich", "Aktuelles, Fortbildungen, Wettbewerbe & Ausbildung", "Editorial-Design mit Serif-Typografie & Imagefilm", "Integriertes Punzenregister für Edelmetall-Stempel"],
-    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "CMS"],
-    live_url: "https://zentralverband-gold-silberschmiede.com",
-    accent_color: "yellow",
-  },
-  {
     id: "helvetica-intelligence",
     title: "Helvetica Intelligence",
     subtitle: "Enterprise Intelligence-Plattform mit KI-Copilot",
@@ -223,7 +211,6 @@ const fallbackImages: Record<string, string> = {
   safefloor: safefloorImg,
   appaudit: appauditImg,
   appanalyzer: appanalyzerImg,
-  zentralverband: zentralverbandImg,
   "helvetica-intelligence": helveticaIntelligenceImg,
 };
 
